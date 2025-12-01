@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Page Counter</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: radial-gradient(circle at top, #f0f4ff, #e5e5e5);
+            color: #222;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 32px 40px;
+            border-radius: 16px;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+            text-align: center;
+            max-width: 480px;
+            width: 100%;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+            letter-spacing: 0.03em;
+        }
+
+        .subtitle {
+            margin: 0 0 24px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .counter-box {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 32px;
+            margin-bottom: 24px;
+            background-color: #0f172a;
+            border-radius: 14px;
+            color: #f9fafb;
+            min-width: 260px;
+        }
+
+        .counter-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #9ca3af;
+            margin-bottom: 6px;
+        }
+
+        .counter-value {
+            font-size: 40px;
+            font-weight: 700;
+        }
+
+        .counter-suffix {
+            font-size: 16px;
+            margin-top: 4px;
+            opacity: 0.9;
+        }
+
+        .traffic-section {
+            margin-top: 8px;
+            text-align: left;
+        }
+
+        .traffic-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .traffic-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .traffic-badge {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+        }
+
+        /* Seviyeye göre rozet renkleri */
+        .traffic-badge-low {
+            background: #ecfdf3;
+            color: #15803d;
+            border-color: #bbf7d0;
+        }
+
+        .traffic-badge-medium {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-color: #bfdbfe;
+        }
+
+        .traffic-badge-high {
+            background: #fef2f2;
+            color: #b91c1c;
+            border-color: #fecaca;
+        }
+
+        .traffic-description {
+            font-size: 14px;
+            color: #4b5563;
+            margin: 0;
+        }
+
+        .ai-footnote {
+            margin-top: 14px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Page Counter</h1>
+        <p class="subtitle">Bu sayfa her yenilendiğinde sayaç 1 artar.</p>
+
+        <div class="counter-box">
+            <div class="counter-label">Toplam Görüntülenme</div>
+            <div class="counter-value">{{ count }}</div>
+            <div class="counter-suffix">kez görüntülendi</div>
+        </div>
+
+        <div class="traffic-section">
+            <div class="traffic-header">
+                <span class="traffic-title">{{ traffic_title }}</span>
+                <span class="traffic-badge traffic-badge-{{ traffic_level|lower }}">
+                    {{ traffic_level }}
+                </span>
+            </div>
+            <p class="traffic-description">
+                {{ traffic_description }}
+            </p>
+        </div>
+
+        <div class="ai-footnote">
+            Trafik seviyesi Upsonic AI ile otomatik sınıflandırılmıştır.
+        </div>
+    </div>
+</body>
+</html>
